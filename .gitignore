@@ -12,6 +12,8 @@ CLAUDE.md
 
 venv/
 .env
+.env.*
+!.env.*.example
 .pr_template_content.md
 
 *.egg-info/
