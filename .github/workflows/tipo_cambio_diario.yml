@@ -1,0 +1,30 @@
+name: Tipo de Cambio Diario
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 7:00 AM hora Lima (UTC-5)
+  workflow_dispatch:        # permite ejecutarlo manualmente desde GitHub
+
+jobs:
+  enviar-tipo-cambio:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install requests beautifulsoup4 lxml
+
+      - name: Enviar correo tipo de cambio
+        env:
+          GMAIL_FROM:          ${{ secrets.GMAIL_FROM }}
+          GMAIL_CLIENT_ID:     ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: python scripts/tipo_cambio_email.py
