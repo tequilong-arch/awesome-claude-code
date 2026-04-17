@@ -4,11 +4,10 @@ Tipo de cambio diario - Top Motors
 Obtiene el tipo de cambio de cuantoestaeldolar.pe y envía correo diario via Gmail API.
 """
 
+import logging
 import os
 import re
 import sys
-import json
-import logging
 from datetime import datetime
 
 import requests
@@ -189,7 +188,7 @@ def enviar_correo(compra: float, venta: float, tm: float) -> None:
     asunto, html = construir_html(compra, venta, tm, fecha)
 
     if not all([GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, GMAIL_FROM]):
-        raise EnvironmentError(
+        raise OSError(
             "Faltan variables: GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, "
             "GMAIL_REFRESH_TOKEN y/o GMAIL_FROM."
         )
